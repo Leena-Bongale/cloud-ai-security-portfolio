@@ -1,5 +1,4 @@
 # Tenant Overview
-
 ![Tenant Overview](screenshots/tenant-overview-redacted.PNG)
 
 **Figure 1.** Microsoft Entra tenant overview after initial identity configuration. The tenant contains a Global Administrator account and three security groups created for subsequent SC-500 identity and access management exercises. No devices or enterprise applications have been onboarded at this stage.
@@ -17,10 +16,6 @@ The creation of security groups enables scalable identity management and support
 ## Learning Outcome
 
 This exercise introduced foundational Microsoft Entra concepts including tenants, users, security groups, and administrative roles. These objects form the basis for identity governance, Azure RBAC assignments, and Zero Trust access controls.
-
-
-
-
 
 # Security Groups
 
@@ -133,3 +128,11 @@ This distinction is a foundational concept for SC-500 and Cloud Security Archite
 
 This exercise helped establish a clear understanding of how Microsoft Entra identities interact with Azure resources through role assignments and access control mechanisms.
 ```
+# Security Findings and Recommendations
+
+| Finding | Recommendation |
+|----------|-----------|
+| Global Administrator account present | Protect using MFA and PIM |
+| Security groups created | Use groups for role assignment and policy targeting |
+| No device registrations | Review device onboarding strategy |
+| No PIM configuration | Introduce Just-in-Time access where licensing permits |

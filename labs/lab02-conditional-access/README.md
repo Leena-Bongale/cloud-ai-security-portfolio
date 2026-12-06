@@ -12,6 +12,25 @@ Key concepts explored:
 - Zero Trust Principles
 - Identity Security
 
+## What I Configured
+
+- Security Groups
+- Authentication Methods Review
+
+## What I Inspected
+
+- Conditional Access Overview
+- Authentication Methods
+
+## What I Validated
+
+- Conditional Access licensing requirements
+- Authentication method administration options
+
+## Licensing Constraints
+
+- Microsoft Entra ID Premium licensing is required for creating and enforcing Conditional Access policies.
+
 # Conditional Access Overview
 
 ![Conditional Access Overview](screenshots/conditional-access-overview.PNG)
