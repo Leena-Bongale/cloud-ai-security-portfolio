@@ -1,4 +1,49 @@
+# Lab 01 - Microsoft Entra ID Fundamentals
+
+## Objective
+
+Understand foundational Microsoft Entra concepts including:
+
+- Tenants
+- Users
+- Security Groups
+- Directory Roles
+- Azure RBAC concepts
+- Identity Architecture
+
+## Lab Scope
+
+This exercise focused on foundational Microsoft Entra tenant configuration, security group creation, and identity architecture.
+
+Completed activities:
+
+- Tenant exploration
+- Security group creation
+- Directory role review
+- Azure RBAC conceptual review
+
+Future implementation activities:
+
+- Conditional Access
+- Privileged Identity Management (PIM)
+- Access Reviews
+- Identity Governance
+
+This distinction is important because the objective of this lab was to establish identity administration fundamentals rather than implement advanced security controls.
+
+## Validation Performed
+
+The following checks were completed:
+
+- Confirmed the Microsoft Entra tenant was accessible.
+- Verified the tenant contained one administrative user account.
+- Verified three security groups were successfully created.
+- Reviewed available directory roles.
+- Confirmed no devices were registered at the time of the exercise.
+- Confirmed no enterprise applications were onboarded at the time of the exercise.
+
 # Tenant Overview
+
 ![Tenant Overview](screenshots/tenant-overview-redacted.PNG)
 
 **Figure 1.** Microsoft Entra tenant overview after initial identity configuration. The tenant contains a Global Administrator account and three security groups created for subsequent SC-500 identity and access management exercises. No devices or enterprise applications have been onboarded at this stage.
@@ -33,7 +78,7 @@ This exercise introduced foundational Microsoft Entra concepts including tenants
 
 ## Security Observation
 
-Security groups simplify identity administration bys to be assigned to groups rather than individual users.
+Security groups simplify identity administration by allowing permissions to be assigned to groups rather than individual users.
 
 This approach:
 
@@ -45,10 +90,6 @@ This approach:
 ## Learning Outcome
 
 This exercise demonstrated how security groups can be used to organize identities and simplify future access management activities.
-
----
-
-
 
 # Architecture Diagram - Microsoft Entra to Azure Resource Access
 
@@ -100,6 +141,14 @@ Examples include:
 These roles control identity and tenant administration.
 
 ### Azure RBAC Roles
+Role assignments can be granted to:
+
+- Users
+- Groups
+- Service Principals
+- Managed Identities
+
+Azure RBAC permissions are applied at a defined scope and inherited by child resources.
 
 Azure RBAC controls access to Azure resources.
 
@@ -127,12 +176,12 @@ This distinction is a foundational concept for SC-500 and Cloud Security Archite
 ## Learning Outcome
 
 This exercise helped establish a clear understanding of how Microsoft Entra identities interact with Azure resources through role assignments and access control mechanisms.
-```
+
 # Security Findings and Recommendations
 
-| Finding | Recommendation |
-|----------|-----------|
-| Global Administrator account present | Protect using MFA and PIM |
-| Security groups created | Use groups for role assignment and policy targeting |
-| No device registrations | Review device onboarding strategy |
-| No PIM configuration | Introduce Just-in-Time access where licensing permits |
+| Finding | Risk Consideration | Recommendation |
+|----------|----------|----------|
+| Global Administrator account present | Privileged accounts require strong protection and oversight | Enforce MFA, minimize standing Global Administrator assignments, and implement PIM where licensing permits |
+| Security groups created | Group-based administration improves scalability and consistency | Use security groups for role assignments and Conditional Access targeting |
+| No device registrations | Device-based access controls cannot currently be enforced | Define a device onboarding and compliance strategy before implementing device-based Conditional Access |
+| No PIM configuration | Privileged access remains standing rather than time-bound | Evaluate licensing and implement eligible privileged assignments where supported |
