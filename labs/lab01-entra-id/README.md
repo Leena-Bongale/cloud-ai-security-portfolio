@@ -98,30 +98,36 @@ The following diagram illustrates the relationship between users, groups, Micros
 ```mermaid
 flowchart TD
 
-    User["User<br/>Leena Bongale"]
+    User["User"]
 
-    Groups["Security Groups<br/>Cloud-Security-Team<br/>AI-Security-Team<br/>Developers"]
+    Group["Security Group"]
 
-    DirRoles["Microsoft Entra Directory Roles<br/>Global Administrator<br/>Security Administrator"]
+    DirRole["Directory Role"]
 
-    Subscription["Azure Subscription"]
+    SecurityPrincipal["Security Principal"]
 
-    RBAC["Azure RBAC Roles<br/>Owner<br/>Contributor<br/>Reader"]
+    RoleAssignment["Role Assignment"]
 
-    Resources["Azure Resources<br/>Storage Accounts<br/>Key Vaults<br/>Virtual Machines"]
+    RBAC["Azure RBAC Role"]
 
-    User --> Groups
+    Scope["Azure Scope<br/>Management Group<br/>Subscription<br/>Resource Group"]
 
-    User --> DirRoles
+    Resource["Azure Resource"]
 
-    Groups --> RBAC
+    User --> Group
+    User --> DirRole
 
-    Subscription --> RBAC
+    Group --> SecurityPrincipal
 
-    RBAC --> Resources
+    SecurityPrincipal --> RoleAssignment
+
+    RoleAssignment --> RBAC
+
+    RBAC --> Scope
+
+    Scope --> Resource
 ```
-
-**Figure 3.** Microsoft Entra identities and groups can be assigned administrative permissions through Directory Roles and access permissions through Azure RBAC. Azure RBAC permissions are applied at a defined scope and inherited by resources within that scope.
+**Figure 3.** Microsoft Entra identities can receive administrative permissions through Directory Roles and resource access permissions through Azure RBAC. Azure RBAC permissions are implemented through role assignments that connect a security principal to a role at a defined scope.
 
 ## Architecture Observations
 
@@ -184,4 +190,4 @@ This exercise helped establish a clear understanding of how Microsoft Entra iden
 | Global Administrator account present | Privileged accounts require strong protection and oversight | Enforce MFA, minimize standing Global Administrator assignments, and implement PIM where licensing permits |
 | Security groups created | Group-based administration improves scalability and consistency | Use security groups for role assignments and Conditional Access targeting |
 | No device registrations | Device-based access controls cannot currently be enforced | Define a device onboarding and compliance strategy before implementing device-based Conditional Access |
-| No PIM configuration | Privileged access remains standing rather than time-bound | Evaluate licensing and implement eligible privileged assignments where supported |
+| No PIM configuration | Privileged access has not yet been configured for Just-in-Time activation through PIM in this lab environment | Evaluate licensing and implement eligible privileged assignments where supported |
