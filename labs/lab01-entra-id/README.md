@@ -98,13 +98,15 @@ The following diagram illustrates the relationship between users, groups, Micros
 ```mermaid
 flowchart TD
 
-    User["User"]
+    User["Users"]
 
-    Group["Security Group"]
+    Group["Groups"]
 
-    DirRole["Directory Role"]
+    ServicePrincipal["Service Principals"]
 
-    SecurityPrincipal["Security Principal"]
+    ManagedIdentity["Managed Identities"]
+
+    SecurityPrincipal["Security Principals"]
 
     RoleAssignment["Role Assignment"]
 
@@ -114,10 +116,10 @@ flowchart TD
 
     Resource["Azure Resource"]
 
-    User --> Group
-    User --> DirRole
-
+    User --> SecurityPrincipal
     Group --> SecurityPrincipal
+    ServicePrincipal --> SecurityPrincipal
+    ManagedIdentity --> SecurityPrincipal
 
     SecurityPrincipal --> RoleAssignment
 
